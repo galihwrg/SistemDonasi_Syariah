@@ -62,6 +62,7 @@ class DonationController extends Controller
 
         // Buat Snap Token Midtrans
         $snapToken = $this->midtransService->createSnapToken($donation, $artworkTitle);
+        $isMock = $this->midtransService->isMockToken($snapToken);
 
         if ($request->wantsJson()) {
             return response()->json([
@@ -69,6 +70,7 @@ class DonationController extends Controller
                 'message' => 'Niat infaq Anda telah tercatat dengan amanah.',
                 'order_id' => $orderId,
                 'snap_token' => $snapToken,
+                'is_mock' => $isMock,
                 'donation' => $donation,
             ]);
         }
@@ -82,6 +84,34 @@ class DonationController extends Controller
     public function getSnapToken(Request $request): JsonResponse
     {
         return $this->store($request);
+    }
+
+    /**
+     * Simulasi pelunasan donasi instan untuk lingkungan pengujian dev / sandbox mock.
+     */
+    public function simulateSettlement(Request $request, string $orderId): JsonResponse
+    {
+        $donation = Donation::where('midtrans_order_id', $orderId)->first();
+
+        if (!$donation) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Transaksi donasi tidak ditemukan.',
+            ], 404);
+        }
+
+        $donation->update([
+            'payment_status' => 'settlement',
+            'settled_at' => now(),
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Simulasi pelunasan infaq berhasil diselesaikan.',
+            'order_id' => $orderId,
+            'payment_status' => 'settlement',
+            'donation' => $donation,
+        ]);
     }
 
     /**

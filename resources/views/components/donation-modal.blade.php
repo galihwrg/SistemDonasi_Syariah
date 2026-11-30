@@ -184,6 +184,94 @@
                 </div>
             </form>
 
+            <!-- Mode Simulasi Pembayaran Sandbox (Ketika Midtrans Server Key belum diatur di .env) -->
+            <div id="donation-simulation-view" class="hidden space-y-3.5">
+                <!-- Info Banner Sandbox -->
+                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-900 text-xs flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-[18px] text-amber-700 shrink-0 mt-0.5">info</span>
+                    <div class="space-y-0.5">
+                        <p class="font-bold text-[11px] text-amber-900">Mode Simulasi Pembayaran Infaq</p>
+                        <p class="text-[10px] text-amber-800 leading-relaxed">
+                            Kredensial Server Key Midtrans belum diisi di <code class="px-1 py-0.5 bg-amber-100 rounded text-[9px] font-mono">.env</code>. Sistem menggunakan modul pembayaran simulasi lokal agar Anda tetap dapat menguji alur infaq secara lengkap tanpa error.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Detail Tagihan Infaq -->
+                <div class="p-3 bg-white rounded-xl border border-[#dadad7] space-y-2">
+                    <div class="flex items-center justify-between text-xs pb-1.5 border-b border-[#dadad7]/60">
+                        <span class="text-[#5c6460]">ID Transaksi:</span>
+                        <span id="sim-order-id" class="font-mono font-bold text-[#0f382c]"></span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs pb-1.5 border-b border-[#dadad7]/60">
+                        <span class="text-[#5c6460]">Metode Dipilih:</span>
+                        <span id="sim-method-name" class="font-semibold text-[#1b221f]">QRIS Syariah</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-[#5c6460]">Total Nominal Infaq:</span>
+                        <span id="sim-total-amount" class="font-bold text-[#0f382c] text-sm font-serif"></span>
+                    </div>
+                </div>
+
+                <!-- Konten Instruksi QRIS Mock -->
+                <div id="sim-qris-container" class="bg-white p-3.5 rounded-xl border border-[#dadad7] flex flex-col items-center text-center gap-2">
+                    <div class="flex items-center gap-1.5 text-xs font-bold text-[#0f382c]">
+                        <span class="material-symbols-outlined text-[18px]">qr_code_scanner</span>
+                        <span>QRIS Syariah Nasional</span>
+                    </div>
+                    <div class="w-36 h-36 bg-[#f9f9f6] border border-dashed border-[#0f382c]/40 rounded-xl p-2 flex flex-col items-center justify-center relative shadow-xs">
+                        <!-- Dummy QR SVG Pattern -->
+                        <svg class="w-full h-full text-[#0f382c]" viewBox="0 0 100 100" fill="currentColor">
+                            <rect x="5" y="5" width="28" height="28" rx="2" fill="none" stroke="currentColor" stroke-width="4"/>
+                            <rect x="12" y="12" width="14" height="14" rx="1"/>
+                            <rect x="67" y="5" width="28" height="28" rx="2" fill="none" stroke="currentColor" stroke-width="4"/>
+                            <rect x="74" y="12" width="14" height="14" rx="1"/>
+                            <rect x="5" y="67" width="28" height="28" rx="2" fill="none" stroke="currentColor" stroke-width="4"/>
+                            <rect x="12" y="74" width="14" height="14" rx="1"/>
+                            <!-- Random dot matrix items -->
+                            <rect x="40" y="10" width="8" height="8"/>
+                            <rect x="52" y="10" width="6" height="6"/>
+                            <rect x="40" y="24" width="6" height="8"/>
+                            <rect x="52" y="22" width="8" height="6"/>
+                            <rect x="10" y="42" width="8" height="8"/>
+                            <rect x="24" y="40" width="8" height="6"/>
+                            <rect x="40" y="40" width="20" height="20" rx="3" fill="#0f382c"/>
+                            <rect x="68" y="42" width="6" height="8"/>
+                            <rect x="80" y="40" width="8" height="6"/>
+                            <rect x="42" y="68" width="8" height="8"/>
+                            <rect x="56" y="72" width="6" height="8"/>
+                            <rect x="72" y="68" width="8" height="6"/>
+                            <rect x="84" y="72" width="8" height="8"/>
+                        </svg>
+                        <span class="absolute text-[8px] font-bold bg-[#0f382c] text-white px-1.5 py-0.5 rounded tracking-wider shadow">QRIS MOCK</span>
+                    </div>
+                    <p class="text-[10px] text-[#5c6460] leading-snug">
+                        Scan dengan mobile banking (BSI, BCA, Mandiri) atau dompet digital (GoPay, Dana, ShopeePay)
+                    </p>
+                </div>
+
+                <!-- Konten Instruksi Virtual Account / Transfer Mock -->
+                <div id="sim-va-container" class="hidden bg-white p-3.5 rounded-xl border border-[#dadad7] space-y-2">
+                    <p class="text-xs font-semibold text-[#1b221f]">Nomor Virtual Account / Rekening:</p>
+                    <div class="flex items-center justify-between p-2.5 bg-[#f9f9f6] rounded-lg border border-[#dadad7]">
+                        <span class="font-mono font-bold text-sm text-[#0f382c]">9870 0108 2026 1130</span>
+                        <span class="text-[10px] text-[#8c733e] font-semibold">BSI Syariah</span>
+                    </div>
+                    <p class="text-[10px] text-[#5c6460]">Atas Nama: <strong class="text-[#1b221f]">Kuantum Pelopor Wakaf Visual</strong></p>
+                </div>
+
+                <!-- Tombol Aksi Simulasi -->
+                <div class="pt-2 flex flex-col gap-2">
+                    <button type="button" id="btn-simulate-complete" onclick="executeSimulateSettlement()" class="w-full h-11 bg-[#0f382c] hover:bg-[#0a271f] text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-2 shadow-md transition-colors active:scale-[0.98]">
+                        <span class="material-symbols-outlined text-[18px]">verified</span>
+                        <span>Simulasikan Pembayaran Berhasil (Lunas)</span>
+                    </button>
+                    <button type="button" onclick="closeDonationModal()" class="w-full py-2 text-center text-xs text-[#5c6460] hover:text-[#1b221f] transition-colors">
+                        Tutup &amp; Simpan Status Menunggu (Pending)
+                    </button>
+                </div>
+            </div>
+
             <!-- Alert Sukses Pasca Submit -->
             <div id="donation-success-alert" class="hidden p-4 rounded-xl bg-[#c1ecda]/40 border border-[#a6d0be] text-[#002117] flex flex-col gap-2">
                 <div class="flex items-center gap-2 text-xs font-bold">
@@ -193,7 +281,10 @@
                 <p id="donation-success-message" class="text-[11px] text-[#0f382c] leading-relaxed">
                     Data niat infaq Anda telah tercatat dengan amanah. Modul pembayaran otomatis terhubung pada Sprint 4.
                 </p>
-                <div class="pt-2 flex justify-end">
+                <div class="pt-2 flex justify-end gap-2">
+                    <a href="{{ route('admin.transactions.index') }}" class="px-3 py-1.5 rounded-lg border border-[#0f382c] text-[#0f382c] text-xs font-semibold hover:bg-[#0f382c]/10 transition-colors">
+                        Lihat Data Transaksi
+                    </a>
                     <button type="button" onclick="closeDonationModal()" class="px-3 py-1.5 rounded-lg bg-[#0f382c] text-white text-xs font-semibold">
                         Selesai
                     </button>
@@ -212,6 +303,8 @@
 
 <script>
     let currentDonationAmount = 25000;
+    let activeDonationOrderId = null;
+    let activeDonationData = null;
 
     function openDonationModal() {
         const modal = document.getElementById('donation-modal');
@@ -234,13 +327,13 @@
         sheet.classList.add('translate-y-full');
         setTimeout(() => {
             modal.classList.add('hidden');
-            // reset alert state
+            // reset all states
             const alertBox = document.getElementById('donation-success-alert');
+            const simView = document.getElementById('donation-simulation-view');
             const form = document.getElementById('donation-form');
-            if (alertBox && form) {
-                alertBox.classList.add('hidden');
-                form.classList.remove('hidden');
-            }
+            if (alertBox) alertBox.classList.add('hidden');
+            if (simView) simView.classList.add('hidden');
+            if (form) form.classList.remove('hidden');
         }, 300);
     }
 
@@ -295,6 +388,87 @@
         });
     }
 
+    function showDonationSimulation(data) {
+        const form = document.getElementById('donation-form');
+        const simView = document.getElementById('donation-simulation-view');
+        const simOrderId = document.getElementById('sim-order-id');
+        const simTotal = document.getElementById('sim-total-amount');
+        const simMethod = document.getElementById('sim-method-name');
+        const qrisBox = document.getElementById('sim-qris-container');
+        const vaBox = document.getElementById('sim-va-container');
+
+        activeDonationOrderId = data.order_id;
+        activeDonationData = data.donation;
+
+        if (form) form.classList.add('hidden');
+        if (simOrderId) simOrderId.innerText = data.order_id;
+        if (simTotal) simTotal.innerText = formatRupiah(data.donation.amount);
+
+        const method = data.donation.payment_method;
+        if (method === 'qris') {
+            if (simMethod) simMethod.innerText = 'QRIS Syariah (Semua Pembayaran)';
+            if (qrisBox) qrisBox.classList.remove('hidden');
+            if (vaBox) vaBox.classList.add('hidden');
+        } else if (method === 'bsi_va') {
+            if (simMethod) simMethod.innerText = 'BSI Virtual Account';
+            if (qrisBox) qrisBox.classList.add('hidden');
+            if (vaBox) vaBox.classList.remove('hidden');
+        } else {
+            if (simMethod) simMethod.innerText = 'Transfer Bank Syariah';
+            if (qrisBox) qrisBox.classList.add('hidden');
+            if (vaBox) vaBox.classList.remove('hidden');
+        }
+
+        if (simView) simView.classList.remove('hidden');
+    }
+
+    async function executeSimulateSettlement() {
+        if (!activeDonationOrderId) return;
+        const btn = document.getElementById('btn-simulate-complete');
+        const simView = document.getElementById('donation-simulation-view');
+        const alertBox = document.getElementById('donation-success-alert');
+        const alertMsg = document.getElementById('donation-success-message');
+
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[18px]">progress_activity</span><span>Memproses Pelunasan...</span>';
+        }
+
+        try {
+            const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+            const response = await fetch(`/donasi/simulasi-sukses/${activeDonationOrderId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': token || ''
+                }
+            });
+
+            const res = await response.json();
+            if (res.success) {
+                if (simView) simView.classList.add('hidden');
+                if (alertBox) alertBox.classList.remove('hidden');
+                if (alertMsg) {
+                    alertMsg.innerText = 'Alhamdulillah! Pembayaran infaq sebesar ' + formatRupiah(res.donation.amount) + ' berhasil diverifikasi LUNAS (Order ID: ' + res.order_id + '). Data donasi telah terdata pada rekapitulasi.';
+                }
+                if (typeof showAppToast === 'function') {
+                    showAppToast('Alhamdulillah, pembayaran donasi berhasil diselesaikan!');
+                }
+            } else {
+                alert('Gagal memproses simulasi: ' + (res.message || 'Silakan coba lagi.'));
+            }
+        } catch (err) {
+            console.error('Error simulation:', err);
+            alert('Terjadi kendala saat memproses simulasi.');
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">verified</span><span>Simulasikan Pembayaran Berhasil (Lunas)</span>';
+            }
+        }
+    }
+
     async function handleDonationSubmit(e) {
         e.preventDefault();
         const form = document.getElementById('donation-form');
@@ -322,8 +496,10 @@
             const data = await response.json();
 
             if (data.success) {
-                // Jika Midtrans Snap Token tersedia dan library Snap terload
-                if (data.snap_token && typeof window.snap !== 'undefined') {
+                // Evaluasi apakah token valid dari Midtrans API resmi (bukan SNAP-MOCK dan snap SDK terload)
+                const isRealMidtrans = !data.is_mock && data.snap_token && !data.snap_token.startsWith('SNAP-MOCK-') && typeof window.snap !== 'undefined';
+
+                if (isRealMidtrans) {
                     window.snap.pay(data.snap_token, {
                         onSuccess: function(result) {
                             form.classList.add('hidden');
@@ -360,20 +536,13 @@
                         }
                     });
                 } else {
-                    // Fallback jika mode offline / sandbox mock
-                    form.classList.add('hidden');
-                    if (alertBox) {
-                        alertBox.classList.remove('hidden');
-                        if (alertMsg) {
-                            alertMsg.innerText = data.message + ' (Order ID: ' + data.order_id + ')';
-                        }
-                    }
+                    // Mode Simulasi Infaq Sandbox / Lokal Dev (Menghindari error pop-up 'Transaksi tidak ditemukan')
+                    showDonationSimulation(data);
                 }
             } else {
                 alert('Terjadi kesalahan saat memproses donasi: ' + (data.message || 'Silakan coba lagi.'));
             }
         } catch (err) {
-            // Jika fallback ke normal post
             form.submit();
         } finally {
             if (submitBtn) {

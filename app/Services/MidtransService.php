@@ -9,12 +9,39 @@ use Illuminate\Support\Facades\Log;
 class MidtransService
 {
     /**
+     * Cek apakah kredensial Midtrans Server Key telah dikonfigurasi secara valid.
+     */
+    public function hasValidCredentials(): bool
+    {
+        $serverKey = config('midtrans.server_key');
+
+        return !empty($serverKey)
+            && !str_contains($serverKey, 'sample-key')
+            && !str_contains($serverKey, 'sample');
+    }
+
+    /**
+     * Cek apakah sebuah snap token merupakan mock/fallback token lokal.
+     */
+    public function isMockToken(?string $token): bool
+    {
+        return empty($token) || str_starts_with($token, 'SNAP-MOCK-');
+    }
+
+    /**
      * Buat Snap Token transaksi donasi melalui Midtrans API.
      */
     public function createSnapToken(Donation $donation, ?string $itemTitle = null): ?string
     {
         $serverKey = config('midtrans.server_key');
         $apiUrl = config('midtrans.api_url');
+
+        // Jika kredensial Server Key belum diset, langsung gunakan mode mock/simulasi tanpa menunggu timeout HTTP
+        if (!$this->hasValidCredentials()) {
+            $mockToken = 'SNAP-MOCK-' . md5($donation->midtrans_order_id . time());
+            $donation->update(['midtrans_snap_token' => $mockToken]);
+            return $mockToken;
+        }
 
         $payload = [
             'transaction_details' => [
@@ -51,7 +78,8 @@ class MidtransService
         }
 
         try {
-            $response = Http::withBasicAuth($serverKey, '')
+            $response = Http::timeout(5)
+                ->withBasicAuth($serverKey, '')
                 ->withHeaders([
                     'Accept' => 'application/json',
                     'Content-Type' => 'application/json',

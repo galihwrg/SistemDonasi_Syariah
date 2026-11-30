@@ -41,8 +41,12 @@ class MidtransAndAdminTransactionTest extends TestCase
             'message',
             'order_id',
             'snap_token',
+            'is_mock',
             'donation' => ['id', 'midtrans_order_id', 'amount', 'payment_status'],
         ]);
+
+        $this->assertTrue($response->json('is_mock'));
+        $this->assertStringStartsWith('SNAP-MOCK-', $response->json('snap_token'));
 
         $this->assertDatabaseHas('donations', [
             'artwork_id' => $artwork->id,
@@ -50,6 +54,41 @@ class MidtransAndAdminTransactionTest extends TestCase
             'payment_status' => 'pending',
             'payment_method' => 'qris',
         ]);
+    }
+
+    public function test_user_can_simulate_settlement_in_mock_mode(): void
+    {
+        $user = User::factory()->create();
+        $category = Category::create(['name' => 'Dakwah', 'slug' => 'dakwah']);
+        $artwork = Artwork::create([
+            'user_id' => $user->id,
+            'category_id' => $category->id,
+            'title' => 'Karya Berkah Mock',
+            'slug' => 'karya-berkah-mock',
+            'image_path' => 'artworks/sample_mock.jpg',
+            'status' => 'approved',
+        ]);
+
+        $donation = Donation::create([
+            'artwork_id' => $artwork->id,
+            'donor_name' => 'Muhsinin Simulator',
+            'amount' => 25000,
+            'payment_method' => 'qris',
+            'payment_status' => 'pending',
+            'midtrans_order_id' => 'INFAQ-20261130-SIMULATE01',
+        ]);
+
+        $response = $this->postJson(route('donations.simulate-settlement', $donation->midtrans_order_id));
+
+        $response->assertStatus(200);
+        $response->assertJson([
+            'success' => true,
+            'payment_status' => 'settlement',
+            'order_id' => 'INFAQ-20261130-SIMULATE01',
+        ]);
+
+        $this->assertEquals('settlement', $donation->fresh()->payment_status);
+        $this->assertNotNull($donation->fresh()->settled_at);
     }
 
     public function test_midtrans_webhook_updates_donation_status_to_settlement(): void

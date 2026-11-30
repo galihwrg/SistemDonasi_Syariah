@@ -30,6 +30,7 @@ Route::get('/karya/{slug}', [ArtworkController::class, 'show'])->name('artworks.
 Route::get('/karya/{slug}/unduh', [ArtworkController::class, 'download'])->name('artworks.download');
 Route::post('/donasi', [DonationController::class, 'store'])->name('donations.store');
 Route::post('/donasi/snap-token', [DonationController::class, 'getSnapToken'])->name('donations.snap-token');
+Route::post('/donasi/simulasi-sukses/{orderId}', [DonationController::class, 'simulateSettlement'])->name('donations.simulate-settlement');
 Route::post('/api/midtrans/notification', [DonationController::class, 'handleWebhook'])->name('api.midtrans.notification');
 
 /*

@@ -322,15 +322,55 @@
             const data = await response.json();
 
             if (data.success) {
-                form.classList.add('hidden');
-                if (alertBox) {
-                    alertBox.classList.remove('hidden');
-                    if (alertMsg) {
-                        alertMsg.innerText = data.message + ' (Order ID: ' + data.donation.midtrans_order_id + ')';
+                // Jika Midtrans Snap Token tersedia dan library Snap terload
+                if (data.snap_token && typeof window.snap !== 'undefined') {
+                    window.snap.pay(data.snap_token, {
+                        onSuccess: function(result) {
+                            form.classList.add('hidden');
+                            if (alertBox) {
+                                alertBox.classList.remove('hidden');
+                                if (alertMsg) {
+                                    alertMsg.innerText = 'Alhamdulillah, pembayaran donasi Anda telah berhasil diselesaikan! (Order ID: ' + (result.order_id || data.order_id) + ')';
+                                }
+                            }
+                            if (typeof showAppToast === 'function') {
+                                showAppToast('Alhamdulillah, donasi berhasil diterima!');
+                            }
+                        },
+                        onPending: function(result) {
+                            form.classList.add('hidden');
+                            if (alertBox) {
+                                alertBox.classList.remove('hidden');
+                                if (alertMsg) {
+                                    alertMsg.innerText = 'Menunggu pembayaran selesai. Silakan ikuti instruksi pembayaran yang tertera. (Order ID: ' + (result.order_id || data.order_id) + ')';
+                                }
+                            }
+                        },
+                        onError: function(result) {
+                            alert('Pembayaran infaq tidak dapat diproses atau dibatalkan.');
+                        },
+                        onClose: function() {
+                            form.classList.add('hidden');
+                            if (alertBox) {
+                                alertBox.classList.remove('hidden');
+                                if (alertMsg) {
+                                    alertMsg.innerText = 'Transaksi infaq tercatat dengan Order ID: ' + data.order_id + '. Anda dapat menyelesaikan pembayaran melalui Midtrans.';
+                                }
+                            }
+                        }
+                    });
+                } else {
+                    // Fallback jika mode offline / sandbox mock
+                    form.classList.add('hidden');
+                    if (alertBox) {
+                        alertBox.classList.remove('hidden');
+                        if (alertMsg) {
+                            alertMsg.innerText = data.message + ' (Order ID: ' + data.order_id + ')';
+                        }
                     }
                 }
             } else {
-                alert('Terjadi kesalahan saat memproses donasi.');
+                alert('Terjadi kesalahan saat memproses donasi: ' + (data.message || 'Silakan coba lagi.'));
             }
         } catch (err) {
             // Jika fallback ke normal post

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\CurationController;
 use App\Http\Controllers\Admin\GalleryController;
+use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Admin\VerificationController;
 use App\Http\Controllers\ArtworkController;
 use App\Http\Controllers\Auth\AuthController;
@@ -28,6 +29,8 @@ Route::get('/api/waktu-salat', [PrayerTimeController::class, 'api'])->name('api.
 Route::get('/karya/{slug}', [ArtworkController::class, 'show'])->name('artworks.show');
 Route::get('/karya/{slug}/unduh', [ArtworkController::class, 'download'])->name('artworks.download');
 Route::post('/donasi', [DonationController::class, 'store'])->name('donations.store');
+Route::post('/donasi/snap-token', [DonationController::class, 'getSnapToken'])->name('donations.snap-token');
+Route::post('/api/midtrans/notification', [DonationController::class, 'handleWebhook'])->name('api.midtrans.notification');
 
 /*
 |--------------------------------------------------------------------------
@@ -81,6 +84,9 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::post('/verifikasi/{verification}/approve', [VerificationController::class, 'approve'])->name('verification.approve');
     Route::post('/verifikasi/{verification}/reject', [VerificationController::class, 'reject'])->name('verification.reject');
     Route::delete('/pengguna/{user}', [VerificationController::class, 'destroyUser'])->name('users.destroy');
+
+    // Rekap Data Transaksi Donasi Umat (Issue #16)
+    Route::get('/transaksi', [TransactionController::class, 'index'])->name('transactions.index');
 
     // Lihat Galeri Desktop Admin (Stitch)
     Route::get('/galeri', [GalleryController::class, 'index'])->name('gallery.index');

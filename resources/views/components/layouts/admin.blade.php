@@ -105,7 +105,14 @@
                         @endif
                     </a>
 
-                    {{-- Tab 3: Lihat Galeri --}}
+                    {{-- Tab 3: Transaksi Donasi Umat (Issue #16) --}}
+                    <a href="{{ route('admin.transactions.index') }}"
+                       class="inline-flex items-center px-2 py-4 border-b-2 {{ request()->routeIs('admin.transactions*') ? 'border-[#0F382C] text-[#0F382C] font-bold' : 'border-transparent text-gray-600 hover:text-[#0F382C]' }} text-sm gap-2 transition-colors">
+                        <span class="material-symbols-outlined text-[18px]">receipt_long</span>
+                        <span>Transaksi Donasi</span>
+                    </a>
+
+                    {{-- Tab 4: Lihat Galeri --}}
                     <a href="{{ route('admin.gallery.index') }}"
                        class="inline-flex items-center px-2 py-4 border-b-2 {{ request()->routeIs('admin.gallery*') ? 'border-[#0F382C] text-[#0F382C] font-bold' : 'border-transparent text-gray-600 hover:text-[#0F382C]' }} text-sm gap-1.5 transition-colors">
                         <span class="material-symbols-outlined text-[18px]">visibility</span>

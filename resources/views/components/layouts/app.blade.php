@@ -19,6 +19,11 @@
     <!-- Google Material Symbols Outlined -->
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
 
+    <!-- Midtrans Snap.js -->
+    <script type="text/javascript"
+            src="{{ config('midtrans.snap_url') }}"
+            data-client-key="{{ config('midtrans.client_key') }}"></script>
+
     <!-- Tailwind CSS (CDN fallback) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>

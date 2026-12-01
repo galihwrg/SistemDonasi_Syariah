@@ -112,6 +112,13 @@
                         <span>Transaksi Donasi</span>
                     </a>
 
+                    {{-- Tab 4: Galeri Penyaluran Donasi (Issue #17) --}}
+                    <a href="{{ route('admin.distributions.index') }}"
+                       class="inline-flex items-center px-2 py-4 border-b-2 {{ request()->routeIs('admin.distributions*') ? 'border-[#0F382C] text-[#0F382C] font-bold' : 'border-transparent text-gray-600 hover:text-[#0F382C]' }} text-sm gap-2 transition-colors">
+                        <span class="material-symbols-outlined text-[18px]">volunteer_activism</span>
+                        <span>Penyaluran Bantuan</span>
+                    </a>
+
                     {{-- Tab 4: Lihat Galeri --}}
                     <a href="{{ route('admin.gallery.index') }}"
                        class="inline-flex items-center px-2 py-4 border-b-2 {{ request()->routeIs('admin.gallery*') ? 'border-[#0F382C] text-[#0F382C] font-bold' : 'border-transparent text-gray-600 hover:text-[#0F382C]' }} text-sm gap-1.5 transition-colors">

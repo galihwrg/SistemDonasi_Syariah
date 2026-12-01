@@ -1,12 +1,14 @@
 <?php
 
 use App\Http\Controllers\Admin\CurationController;
+use App\Http\Controllers\Admin\DistributionController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Admin\VerificationController;
 use App\Http\Controllers\ArtworkController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\CollectionController;
+use App\Http\Controllers\DistributionGalleryController;
 use App\Http\Controllers\DonationController;
 use App\Http\Controllers\ExploreController;
 use App\Http\Controllers\HomeController;
@@ -23,6 +25,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/jelajah', [ExploreController::class, 'index'])->name('jelajah');
 Route::get('/koleksi', [CollectionController::class, 'index'])->name('koleksi');
+Route::get('/penyaluran-donasi', [DistributionGalleryController::class, 'index'])->name('distributions.index');
 Route::post('/koleksi/toggle', [CollectionController::class, 'toggle'])->name('collections.toggle');
 Route::get('/waktu-salat', [PrayerTimeController::class, 'index'])->name('waktu-salat');
 Route::get('/api/waktu-salat', [PrayerTimeController::class, 'api'])->name('api.waktu-salat');
@@ -88,6 +91,12 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
 
     // Rekap Data Transaksi Donasi Umat (Issue #16)
     Route::get('/transaksi', [TransactionController::class, 'index'])->name('transactions.index');
+
+    // Galeri Dokumentasi Penyaluran Bantuan Donasi (Issue #17)
+    Route::get('/penyaluran', [DistributionController::class, 'index'])->name('distributions.index');
+    Route::post('/penyaluran', [DistributionController::class, 'store'])->name('distributions.store');
+    Route::patch('/penyaluran/{distribution}/toggle', [DistributionController::class, 'togglePublish'])->name('distributions.toggle');
+    Route::delete('/penyaluran/{distribution}', [DistributionController::class, 'destroy'])->name('distributions.destroy');
 
     // Lihat Galeri Desktop Admin (Stitch)
     Route::get('/galeri', [GalleryController::class, 'index'])->name('gallery.index');

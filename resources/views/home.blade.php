@@ -33,6 +33,13 @@
                         <p class="text-[13px] md:text-base text-[#99d2bd] leading-relaxed">
                             Alirkan pahala jariyah melalui donasi dakwah visual. Bersama hadirkan karya fotografi dan konten Islami bermakna untuk umat.
                         </p>
+                        <div class="mt-3">
+                            <a href="{{ route('distributions.index') }}"
+                               class="inline-flex items-center gap-1.5 text-xs md:text-sm font-semibold text-[#ffe088] hover:text-white underline underline-offset-4 decoration-[#ffe088]/60 hover:decoration-white transition-colors">
+                                <span>Lihat Galeri Penyaluran Donasi</span>
+                                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                            </a>
+                        </div>
                     </div>
 
                     {{-- Action CTA Cluster --}}

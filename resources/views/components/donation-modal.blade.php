@@ -6,9 +6,9 @@
         : asset('storage/' . $artwork->image_path));
 @endphp
 
-<!-- Bottom Sheet / Donation Modal Overlay (Stitch 100% 402px) -->
-<div id="donation-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs transition-opacity duration-300 hidden opacity-0 flex flex-col justify-end max-w-[402px] mx-auto" onclick="handleModalBackdropClick(event)">
-    <div id="donation-bottom-sheet" class="w-full bg-[#f9f9f6] rounded-t-[28px] border-t border-[#dadad7]/60 shadow-2xl flex flex-col max-h-[92vh] overflow-hidden transform translate-y-full transition-transform duration-300" onclick="event.stopPropagation()">
+<!-- Bottom Sheet (Mobile) / Centered Modal (Desktop) -->
+<div id="donation-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs transition-opacity duration-300 hidden opacity-0 flex flex-col justify-end md:justify-center md:items-center md:p-4" onclick="handleModalBackdropClick(event)">
+    <div id="donation-bottom-sheet" class="w-full max-w-[402px] md:max-w-[480px] mx-auto bg-[#f9f9f6] rounded-t-[28px] md:rounded-[28px] border-t md:border border-[#dadad7]/60 shadow-2xl flex flex-col max-h-[92vh] md:max-h-[88vh] overflow-hidden transform translate-y-full transition-transform duration-300" onclick="event.stopPropagation()">
         
         <!-- Drag Handle -->
         <div class="w-full flex justify-center pt-3 pb-1">

@@ -241,17 +241,17 @@
                 <div class="flex items-center justify-between">
                     <span class="text-[10.5px] text-[#ffe088] font-semibold flex items-center gap-1">
                         <span class="material-symbols-outlined text-[14px]">account_balance</span>
-                        Bank Syariah Indonesia (BSI)
+                        Bank Negara Indonesia (BNI)
                     </span>
                     <span class="text-[10px] text-[#c1ecda] bg-white/15 px-2 py-0.5 rounded-full font-medium">Wakaf &amp; Donasi</span>
                 </div>
                 <div class="flex items-center justify-between bg-white/10 p-2.5 rounded-xl border border-white/20">
                     <div class="flex flex-col">
-                        <span class="font-serif text-[16px] font-bold tracking-wider text-white select-all" id="bsi-rekening">7182-9384-1029</span>
+                        <span class="font-serif text-[16px] font-bold tracking-wider text-white select-all" id="bsi-rekening">2051176049</span>
                         <span class="text-[10.5px] text-[#99d2bd]">a.n. Yayasan Kuantum Pelopor</span>
                     </div>
                     <button type="button"
-                            onclick="navigator.clipboard ? navigator.clipboard.writeText('718293841029') : null; const t=document.getElementById('copy-feedback'); if(t){ t.innerText='Tersalin!'; setTimeout(()=>t.innerText='Salin', 2000); }"
+                            onclick="navigator.clipboard ? navigator.clipboard.writeText('2051176049') : null; const t=document.getElementById('copy-feedback'); if(t){ t.innerText='Tersalin!'; setTimeout(()=>t.innerText='Salin', 2000); }"
                             class="px-3 py-1.5 rounded-lg bg-[#fed65b] hover:bg-[#ffe088] text-[#0f382c] text-[11px] font-bold flex items-center gap-1 active:scale-95 transition-all shadow-xs">
                         <span class="material-symbols-outlined text-[14px]">content_copy</span>
                         <span id="copy-feedback">Salin</span>

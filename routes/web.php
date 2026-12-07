@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Admin\VerificationController;
 use App\Http\Controllers\ArtworkController;
+use App\Http\Controllers\ArtworkInteractionController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\CollectionController;
 use App\Http\Controllers\DistributionGalleryController;
@@ -31,6 +32,7 @@ Route::get('/waktu-salat', [PrayerTimeController::class, 'index'])->name('waktu-
 Route::get('/api/waktu-salat', [PrayerTimeController::class, 'api'])->name('api.waktu-salat');
 Route::get('/karya/{slug}', [ArtworkController::class, 'show'])->name('artworks.show');
 Route::get('/karya/{slug}/unduh', [ArtworkController::class, 'download'])->name('artworks.download');
+Route::post('/karya/{artwork}/like', [ArtworkInteractionController::class, 'toggleLike'])->name('artworks.like');
 Route::post('/donasi', [DonationController::class, 'store'])->name('donations.store');
 Route::post('/donasi/snap-token', [DonationController::class, 'getSnapToken'])->name('donations.snap-token');
 Route::post('/donasi/simulasi-sukses/{orderId}', [DonationController::class, 'simulateSettlement'])->name('donations.simulate-settlement');
@@ -60,6 +62,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/profil', [ProfileController::class, 'index'])->name('profile');
     Route::get('/profil/postingan', [ArtworkController::class, 'myArtworks'])->name('artworks.my');
     Route::delete('/karya/{artwork}', [ArtworkController::class, 'destroy'])->name('artworks.destroy');
+    Route::post('/karya/{artwork}/komentar', [ArtworkInteractionController::class, 'storeComment'])->name('artworks.comments.store');
+    Route::delete('/komentar/{comment}', [ArtworkInteractionController::class, 'destroyComment'])->name('artworks.comments.destroy');
     Route::post('/profil/verifikasi', [ProfileController::class, 'submitVerification'])->name('profile.verify');
     Route::post('/profil/rekening', [ProfileController::class, 'storeBankAccount'])->name('profile.bank.store');
     Route::patch('/notifikasi/{id}/baca', [NotificationController::class, 'markAsRead'])->name('notifications.read');

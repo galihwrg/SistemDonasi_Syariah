@@ -86,6 +86,29 @@ class Artwork extends Model
             ->withTimestamps();
     }
 
+    public function likes(): HasMany
+    {
+        return $this->hasMany(ArtworkLike::class);
+    }
+
+    public function comments(): HasMany
+    {
+        return $this->hasMany(ArtworkComment::class)->latest();
+    }
+
+    public function isLikedBy(?int $userId, ?string $sessionId): bool
+    {
+        if ($userId) {
+            return $this->likes()->where('user_id', $userId)->exists();
+        }
+
+        if ($sessionId) {
+            return $this->likes()->whereNull('user_id')->where('session_id', $sessionId)->exists();
+        }
+
+        return false;
+    }
+
     /**
      * Scope a query to only include approved artworks.
      *

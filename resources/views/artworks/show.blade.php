@@ -41,8 +41,18 @@
                         <div class="flex items-center gap-4">
                             <span>{{ $artwork->dimensions ?? '3840 x 2160 px' }}</span>
                             @php
+                                $isLiked = $artwork->isLikedBy(auth()->id(), session()->getId());
+                                $likesCount = $artwork->likes()->count();
                                 $isSaved = auth()->check() && auth()->user()->savedArtworks->contains($artwork->id);
                             @endphp
+                            <button type="button"
+                                    onclick="toggleArtworkLike({{ $artwork->id }}, this)"
+                                    data-liked="{{ $isLiked ? 'true' : 'false' }}"
+                                    class="like-btn flex items-center gap-1 text-xs font-semibold {{ $isLiked ? 'text-rose-600' : 'text-[#717975] hover:text-rose-600' }} transition-colors"
+                                    title="Sukai Karya Ini">
+                                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' {{ $isLiked ? '1' : '0' }};">favorite</span>
+                                <span class="like-count">{{ $likesCount }}</span>
+                            </button>
                             <button type="button"
                                     onclick="toggleBookmark({{ $artwork->id }}, this)"
                                     data-artwork-id="{{ $artwork->id }}"
@@ -182,6 +192,76 @@
                         Ke Beranda
                     </a>
                 </div>
+
+                {{-- Bagian Komentar (Wajib Login) --}}
+                <section class="bg-white rounded-2xl p-5 border border-[#c1c8c3]/40 shadow-xs space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-serif font-bold text-base text-[#1a1c1b] flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[20px] text-[#0f382c]">forum</span>
+                            <span>Komentar &amp; Apresiasi ({{ $artwork->comments()->count() }})</span>
+                        </h3>
+                    </div>
+
+                    @if (session('success'))
+                        <div class="p-3 rounded-xl bg-[#c1ecda]/50 border border-[#a6d0be] text-[#002117] text-xs font-medium">
+                            {{ session('success') }}
+                        </div>
+                    @endif
+
+                    @auth
+                        <form action="{{ route('artworks.comments.store', $artwork) }}" method="POST" class="space-y-2.5">
+                            @csrf
+                            <textarea name="body" rows="2" required maxlength="1000"
+                                      placeholder="Tulis komentar atau doa kebaikan untuk karya ini..."
+                                      class="w-full p-3 text-xs rounded-xl border border-[#dadad7] bg-[#f9f9f6] focus:outline-none focus:ring-1 focus:ring-[#0f382c] focus:border-[#0f382c] resize-none"></textarea>
+                            @error('body')
+                                <p class="text-[11px] text-red-600">{{ $message }}</p>
+                            @enderror
+                            <div class="flex justify-end">
+                                <button type="submit"
+                                        class="px-4 py-2 rounded-xl bg-[#0f382c] hover:bg-[#1a5c44] text-white text-xs font-semibold transition-colors">
+                                    Kirim Komentar
+                                </button>
+                            </div>
+                        </form>
+                    @else
+                        <div class="p-4 rounded-xl bg-[#f9f9f6] border border-[#dadad7]/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <p class="text-xs text-[#5c6460]">
+                                Silakan masuk ke akun Anda terlebih dahulu untuk memberikan komentar pada karya ini.
+                            </p>
+                            <a href="{{ route('login') }}"
+                               class="px-4 py-2 rounded-xl bg-[#0f382c] hover:bg-[#1a5c44] text-white text-xs font-semibold text-center shrink-0 transition-colors">
+                                Masuk untuk Berkomentar
+                            </a>
+                        </div>
+                    @endauth
+
+                    <div class="space-y-3 pt-1">
+                        @forelse ($artwork->comments()->with('user')->get() as $comment)
+                            <div class="p-3 rounded-xl bg-[#f9f9f6] border border-[#dadad7]/50 space-y-1.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-6 h-6 rounded-full bg-[#0f382c] text-white text-[10px] font-bold flex items-center justify-center">
+                                            {{ strtoupper(substr($comment->user->name ?? 'U', 0, 1)) }}
+                                        </div>
+                                        <span class="text-xs font-bold text-[#1b221f]">{{ $comment->user->name ?? 'Pengguna' }}</span>
+                                        <span class="text-[10px] text-[#717975]">{{ $comment->created_at->diffForHumans() }}</span>
+                                    </div>
+                                    @if (auth()->check() && (auth()->id() === $comment->user_id || auth()->user()->isAdmin()))
+                                        <form action="{{ route('artworks.comments.destroy', $comment) }}" method="POST">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="text-[10px] text-red-600 hover:underline">Hapus</button>
+                                        </form>
+                                    @endif
+                                </div>
+                                <p class="text-xs text-[#414845] leading-relaxed pl-8">{{ $comment->body }}</p>
+                            </div>
+                        @empty
+                            <p class="text-xs text-[#717975] text-center py-2">Belum ada komentar. Jadilah yang pertama memberikan apresiasi!</p>
+                        @endforelse
+                    </div>
+                </section>
             </div>
         </div>
     </div>
@@ -211,5 +291,38 @@
 
     {{-- Pop-Up Bottom Sheet Infaq & Donasi Apresiasi Karya (Komponen Reusable) --}}
     <x-donation-modal :artwork="$artwork" :img-url="$imgUrl" />
+
+    <script>
+        async function toggleArtworkLike(artworkId, btn) {
+            try {
+                const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+                const response = await fetch(`/karya/${artworkId}/like`, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'X-CSRF-TOKEN': token || ''
+                    }
+                });
+                const data = await response.json();
+                if (data.success) {
+                    const icon = btn.querySelector('.material-symbols-outlined');
+                    const countEl = btn.querySelector('.like-count');
+                    if (countEl) countEl.innerText = data.likes_count;
+                    if (data.liked) {
+                        btn.classList.remove('text-[#717975]');
+                        btn.classList.add('text-rose-600');
+                        if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+                    } else {
+                        btn.classList.remove('text-rose-600');
+                        btn.classList.add('text-[#717975]');
+                        if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+                    }
+                }
+            } catch (e) {
+                console.error('Gagal memproses like:', e);
+            }
+        }
+    </script>
 
 </x-layouts.app>

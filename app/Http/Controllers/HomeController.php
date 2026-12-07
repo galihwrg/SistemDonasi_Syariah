@@ -22,7 +22,7 @@ class HomeController extends Controller
                 $query->where('payment_status', 'settlement');
             }], 'amount')
             ->latest()
-            ->take(6)
+            ->take(12)
             ->get();
 
         $totalDonationAmount = Donation::where('payment_status', 'settlement')->sum('amount');

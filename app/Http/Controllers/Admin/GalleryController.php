@@ -40,7 +40,8 @@ class GalleryController extends Controller
         if ($searchQuery) {
             $query->where(function ($q) use ($searchQuery) {
                 $q->where('title', 'like', "%{$searchQuery}%")
-                    ->orWhere('description', 'like', "%{$searchQuery}%")
+                    ->orWhere('narration', 'like', "%{$searchQuery}%")
+                    ->orWhere('quran_reference', 'like', "%{$searchQuery}%")
                     ->orWhereHas('user', function ($uq) use ($searchQuery) {
                         $uq->where('name', 'like', "%{$searchQuery}%");
                     });

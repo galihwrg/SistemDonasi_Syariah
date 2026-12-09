@@ -138,29 +138,15 @@
                             <input type="radio" name="payment_method" value="qris" checked class="text-[#0f382c] focus:ring-[#0f382c] w-4 h-4 accent-[#0f382c]" onchange="updatePaymentStyle()">
                         </label>
 
-                        <!-- Virtual Account BSI -->
-                        <label class="payment-option flex items-center justify-between p-2.5 rounded-xl border border-[#dadad7] bg-white cursor-pointer hover:border-[#0f382c]/60">
-                            <div class="flex items-center gap-2.5">
-                                <div class="w-8 h-8 rounded-lg bg-teal-50 border border-teal-100 flex items-center justify-center text-teal-800">
-                                    <span class="material-symbols-outlined text-[18px]">account_balance</span>
-                                </div>
-                                <div>
-                                    <p class="text-xs font-semibold text-[#1b221f]">Bank Syariah Indonesia (BSI)</p>
-                                    <p class="text-[10px] text-[#5c6460]">Virtual Account Bebas Biaya Admin</p>
-                                </div>
-                            </div>
-                            <input type="radio" name="payment_method" value="bsi_va" class="text-[#0f382c] focus:ring-[#0f382c] w-4 h-4 accent-[#0f382c]" onchange="updatePaymentStyle()">
-                        </label>
-
-                        <!-- Transfer Bank BCA/Mandiri -->
+                        <!-- Transfer Bank BCA/Mandiri/BRI/BNI -->
                         <label class="payment-option flex items-center justify-between p-2.5 rounded-xl border border-[#dadad7] bg-white cursor-pointer hover:border-[#0f382c]/60">
                             <div class="flex items-center gap-2.5">
                                 <div class="w-8 h-8 rounded-lg bg-stone-100 border border-stone-200 flex items-center justify-center text-[#5c6460]">
-                                    <span class="material-symbols-outlined text-[18px]">credit_card</span>
+                                    <span class="material-symbols-outlined text-[18px]">account_balance</span>
                                 </div>
                                 <div>
-                                    <p class="text-xs font-semibold text-[#1b221f]">Transfer Antar Bank / VA Lainnya</p>
-                                    <p class="text-[10px] text-[#5c6460]">BCA, BRI, Mandiri, BNI</p>
+                                    <p class="text-xs font-semibold text-[#1b221f]">Transfer Antar Bank / Virtual Account</p>
+                                    <p class="text-[10px] text-[#5c6460]">BCA, BRI, Mandiri, BNI, Permata</p>
                                 </div>
                             </div>
                             <input type="radio" name="payment_method" value="bank_transfer" class="text-[#0f382c] focus:ring-[#0f382c] w-4 h-4 accent-[#0f382c]" onchange="updatePaymentStyle()">
@@ -406,15 +392,11 @@
 
         const method = data.donation.payment_method;
         if (method === 'qris') {
-            if (simMethod) simMethod.innerText = 'QRIS Syariah (Semua Pembayaran)';
+            if (simMethod) simMethod.innerText = 'QRIS (Semua Pembayaran)';
             if (qrisBox) qrisBox.classList.remove('hidden');
             if (vaBox) vaBox.classList.add('hidden');
-        } else if (method === 'bsi_va') {
-            if (simMethod) simMethod.innerText = 'BSI Virtual Account';
-            if (qrisBox) qrisBox.classList.add('hidden');
-            if (vaBox) vaBox.classList.remove('hidden');
         } else {
-            if (simMethod) simMethod.innerText = 'Transfer Bank Syariah';
+            if (simMethod) simMethod.innerText = 'Transfer Bank / Virtual Account';
             if (qrisBox) qrisBox.classList.add('hidden');
             if (vaBox) vaBox.classList.remove('hidden');
         }

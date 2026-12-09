@@ -108,7 +108,7 @@ class MidtransAndAdminTransactionTest extends TestCase
             'artwork_id' => $artwork->id,
             'donor_name' => 'Muhsinin',
             'amount' => 100000,
-            'payment_method' => 'bsi_va',
+            'payment_method' => 'bank_transfer',
             'payment_status' => 'pending',
             'midtrans_order_id' => 'INFAQ-20261130-TEST01',
         ]);

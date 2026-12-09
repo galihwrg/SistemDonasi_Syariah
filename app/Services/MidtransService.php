@@ -73,7 +73,7 @@ class MidtransService
         // Konfigurasi metode pembayaran sesuai pilihan donatur
         if ($donation->payment_method === 'qris') {
             $payload['enabled_payments'] = ['gopay', 'qris', 'shopeepay'];
-        } elseif ($donation->payment_method === 'bsi_va') {
+        } elseif ($donation->payment_method === 'bank_transfer') {
             $payload['enabled_payments'] = ['echannel', 'permata_va', 'bca_va', 'bni_va', 'bri_va', 'other_va'];
         }
 

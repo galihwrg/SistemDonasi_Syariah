@@ -28,7 +28,7 @@ class DonationController extends Controller
             'donor_name' => ['nullable', 'string', 'max:100'],
             'donor_contact' => ['nullable', 'string', 'max:100'],
             'prayer_message' => ['nullable', 'string', 'max:500'],
-            'payment_method' => ['required', 'in:qris,bsi_va,bank_transfer'],
+            'payment_method' => ['required', 'in:qris,bank_transfer'],
         ], [
             'amount.required' => 'Nominal donasi wajib dipilih atau diisi.',
             'amount.min' => 'Nominal donasi minimal Rp 5.000.',

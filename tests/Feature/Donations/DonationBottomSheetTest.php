@@ -47,7 +47,7 @@ class DonationBottomSheetTest extends TestCase
         $response->assertSee('Rp 250.000');
         $response->assertSee('Rp 500.000');
         $response->assertSee('QRIS (Semua Pembayaran)');
-        $response->assertSee('Bank Syariah Indonesia (BSI)');
+        $response->assertSee('Transfer Antar Bank / Virtual Account');
         $response->assertSee('Lanjutkan Pembayaran Infaq');
     }
 
@@ -114,7 +114,7 @@ class DonationBottomSheetTest extends TestCase
             'donor_name' => 'Ahmad Fulan',
             'donor_contact' => 'ahmad@gmail.com',
             'prayer_message' => 'Berkah selalu untuk dakwah',
-            'payment_method' => 'bsi_va',
+            'payment_method' => 'bank_transfer',
         ];
 
         $response = $this->postJson(route('donations.store'), $payload);
@@ -127,7 +127,7 @@ class DonationBottomSheetTest extends TestCase
         $this->assertDatabaseHas('donations', [
             'artwork_id' => $artwork->id,
             'amount' => 100000,
-            'payment_method' => 'bsi_va',
+            'payment_method' => 'bank_transfer',
             'payment_status' => 'pending',
         ]);
     }

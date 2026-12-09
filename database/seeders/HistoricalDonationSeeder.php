@@ -43,7 +43,7 @@ class HistoricalDonationSeeder extends Seeder
         ];
 
         $amounts = [10000, 25000, 50000, 100000, 150000, 250000, 500000];
-        $methods = ['qris', 'bsi_va', 'bank_transfer'];
+        $methods = ['qris', 'bank_transfer'];
 
         $startYear = (int) date('Y') - 4; // 5 tahun terakhir (misal 2022 s.d. 2026)
         $endYear = (int) date('Y');

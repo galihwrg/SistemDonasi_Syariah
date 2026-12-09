@@ -188,13 +188,9 @@
                                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
                                         <span class="material-symbols-outlined text-[12px]">qr_code_2</span> QRIS
                                     </span>
-                                @elseif ($donation->payment_method === 'bsi_va')
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                                        <span class="material-symbols-outlined text-[12px]">account_balance</span> BSI VA
-                                    </span>
                                 @else
                                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-gray-100 text-gray-700 border border-gray-200">
-                                        <span class="material-symbols-outlined text-[12px]">credit_card</span> Bank Transfer
+                                        <span class="material-symbols-outlined text-[12px]">credit_card</span> Bank Transfer / VA
                                     </span>
                                 @endif
                             </td>
